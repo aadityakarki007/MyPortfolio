@@ -2,16 +2,54 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Smooth transitions & scroll */
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+  transition: all 0.3s ease-in-out;
 }
 
 html {
   scroll-behavior: smooth;
 }
 
+/* Body background and font */
 body {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  @apply bg-gray-900 text-white font-sans; /* replaced bg-dark with bg-gray-900 */
+}
+
+/* Gradient headings */
+.gradient-text {
+  background: linear-gradient(90deg, #1e90ff, #00ffff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Fade-in animations */
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 1s forwards;
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Button hover glow */
+.button-glow {
+  @apply bg-blue-500 text-gray-900 px-6 py-3 rounded-lg font-semibold shadow-md; /* replaced bg-accent → bg-blue-500 and text-dark → text-gray-900 */
+}
+.button-glow:hover {
+  box-shadow: 0 0 15px #1e90ff, 0 0 30px #1e90ff60;
+  transform: translateY(-2px);
+}
+
+/* Glassmorphic card */
+.glass-card {
+  @apply bg-gray-900/70 backdrop-blur-md border border-gray-800 rounded-xl p-5 shadow-lg;
+}
+.glass-card:hover {
+  @apply bg-gray-900/90 shadow-2xl scale-105;
 }
