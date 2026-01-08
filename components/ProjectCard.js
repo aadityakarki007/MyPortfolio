@@ -4,7 +4,7 @@ import Image from "next/image";
 
 export default function ProjectCard({ title, description, image, extraImages = [], live, repo }) {
   // Combine all images into one array (Total 3)
-  const allImages = [image, ...extraImages].slice(0, 3);
+  const allImages = [image, ...extraImages].slice(0, 4);
   const [currentIndex, setCurrentIndex] = useState(0);
 
   const goLeft = () => {
@@ -72,7 +72,7 @@ export default function ProjectCard({ title, description, image, extraImages = [
       <div className="p-6">
         <div className="flex justify-between items-start mb-3">
           <h3 className="text-2xl font-bold text-white tracking-tight">{title}</h3>
-          <span className="text-xs font-mono text-gray-500">0{currentIndex + 1} / 03</span>
+          <span className="text-xs font-mono text-gray-500">0{currentIndex + 1} / 04</span>
         </div>
         
         <p className="text-gray-400 text-sm leading-relaxed mb-6 line-clamp-2">
