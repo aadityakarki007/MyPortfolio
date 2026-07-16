@@ -71,13 +71,14 @@ export default function Home() {
         <div className="inline-block px-3 py-1 mb-4 text-sm font-medium text-accent bg-accent/10 rounded-full">
           Open for Internships
         </div>
-        <h1 className="text-5xl md:text-7xl font-extrabold mb-6 tracking-tight">
-          Hi, I'm <span className="text-accent">Aaditya Karki</span>
-        </h1>
-        <p className="text-xl text-gray-400 max-w-2xl mb-10 leading-relaxed">
-          Aspiring Web Developer & Student at <span className="text-white font-semibold">Kathmandu Model College</span>. 
-          Building digital experiences with focus on performance and design.
-        </p>
+       <h1 className="text-5xl md:text-7xl font-extrabold mb-6 tracking-tight">
+  Hi, I'm <span className="text-accent">Aaditya Karki</span>
+</h1>
+<p className="text-xl text-gray-400 max-w-2xl mb-10 leading-relaxed">
+  Full-Stack Web Developer & Graduate of{" "}
+  <span className="text-white font-semibold">Kathmandu Model College</span>.
+  Passionate about building modern, scalable web applications with a focus on performance, user experience, and clean design.
+</p>
 
         {/* NEW: Stats Row */}
         <div className="flex flex-wrap justify-center gap-10 mb-12 py-6 border-y border-white/5 w-full max-w-4xl">
