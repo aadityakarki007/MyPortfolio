@@ -2,18 +2,13 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Smooth transitions & scroll */
-* {
-  transition: all 0.3s ease-in-out;
-}
-
 html {
   scroll-behavior: smooth;
 }
 
-/* Body background and font */
 body {
-  @apply bg-gray-900 text-white font-sans; /* replaced bg-dark with bg-gray-900 */
+  @apply bg-darkbg text-white font-sans;
+  background-image: radial-gradient(circle at 80% 0%, rgba(103, 232, 249, 0.08), transparent 28rem);
 }
 
 /* Gradient headings */
@@ -39,7 +34,7 @@ body {
 
 /* Button hover glow */
 .button-glow {
-  @apply bg-blue-500 text-gray-900 px-6 py-3 rounded-lg font-semibold shadow-md; /* replaced bg-accent → bg-blue-500 and text-dark → text-gray-900 */
+  @apply bg-accent text-dark px-6 py-3 rounded-lg font-semibold shadow-md;
 }
 .button-glow:hover {
   box-shadow: 0 0 15px #1e90ff, 0 0 30px #1e90ff60;
@@ -52,4 +47,9 @@ body {
 }
 .glass-card:hover {
   @apply bg-gray-900/90 shadow-2xl scale-105;
+}
+
+::selection {
+  background: #67e8f9;
+  color: #080d18;
 }

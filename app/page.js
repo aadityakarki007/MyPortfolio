@@ -2,47 +2,76 @@
 
 import { useState, useRef } from "react";
 import emailjs from "@emailjs/browser";
-import SkillCard from "@/components/SkillCard";
-import ProjectCard from "@/components/ProjectCard";
 import Image from "next/image";
 
-const SKILLS = ["HTML", "CSS", "JavaScript", "React", "Next.js", "Tailwind", "Bootstrap", "MongoDB"];
+const SKILLS = [
+  { name: "HTML", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" },
+  { name: "CSS", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" },
+  { name: "JavaScript", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" },
+  { name: "React", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" },
+  { name: "Next.js", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg" },
+  { name: "Tailwind", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg" },
+  { name: "Bootstrap", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg" },
+  { name: "MongoDB", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" },
+];
 
 const PROJECTS = [
   {
     title: "Event Handling Website",
     description: "A website built using HTML, CSS, and JavaScript to demonstrate interactive event handling, responsive design, and dynamic user interactions.",
     image: "/event.png",
-    extraImages: ["/event2.png", "/event3.png"],
     live: "https://aaditya-event-hub.vercel.app/",
     repo: "https://github.com/aadityakarki007/EventHub",
-    tags: ["Html", "Css", "Javascript", "Tailwind"]
+    tags: ["Html", "Css", "Javascript", "Tailwind"],
   },
   {
     title: "Hamro eShop – Full-Stack E-Commerce",
     description: "A full-stack e-commerce website built with Next.js, featuring server-side rendering, dynamic product pages, and Clerk authentication.",
     image: "/eshop1.png",
-    extraImages: ["/eshop2.png", "/eshop3.png", "/eshop5.png"],
     live: "https://www.hamroeshop.com/",
-    tags: ["React", "Next.js", "Tailwind", "MongoDB", "Cloudinary", "ClerkJS"]
-  }
+    tags: ["React", "Next.js", "Tailwind", "MongoDB", "Cloudinary", "ClerkJS"],
+  },
 ];
 
-// NEW: Professional Experience Data
 const EXPERIENCE = [
   {
     company: "Freelance",
     role: "Full Stack Developer",
     duration: "2024 - Present",
-    desc: "Developing custom web solutions for local clients in Kathmandu using the MERN stack."
+    desc: "Developing custom web solutions for local clients in Kathmandu using the MERN stack.",
   },
   {
     company: "Personal Projects",
     role: "Web Contributor",
-    duration: "2022 - 2024",
-    desc: "Built over 15+ responsive websites focusing on UI/UX and frontend performance."
-  }
+    duration: "2022 - Present",
+    desc: "Built over 15+ responsive websites focusing on UI/UX and frontend performance.",
+  },
+
+  
+{
+  company: "Anonymous",
+  role: "Offensive & Defensive Security",
+  duration: "2025-Present",
+  desc: "Vulnerability research and responsible disclosure via Bugcrowd, HackerOne, PKCERT, and Devs Nepal.",
+},
+
 ];
+
+const EDUCATION = [
+  {
+    institution: "IIMS College",
+    degree: "Bachelor of Computer Science (Hons) with Cyber Security",
+    duration: "Currently pursuing",
+    description: "Building a strong foundation in software development, computer science, and practical cybersecurity alongside hands-on web projects.",
+  },
+  {
+    institution: "Kathmandu Model College",
+    degree: "Science",
+    duration: "2024 - 2026",
+    description: "Studied science with a focus on developing analytical thinking and a strong foundation for higher education in computer science.",
+  },
+];
+
 
 export default function Home() {
   const formRef = useRef();
@@ -52,35 +81,37 @@ export default function Home() {
   const handleSendEmail = (e) => {
     e.preventDefault();
     setLoading(true);
-    emailjs.sendForm("service_sy6vgnb", "template_kid4ojn", formRef.current, "mdnsCCcItbq9rRXzQ")
-      .then(() => {
-        setLoading(false);
-        setFormState({ message: "Success! I'll get back to you soon.", type: "success" });
-        e.target.reset();
-      }, (error) => {
-        setLoading(false);
-        setFormState({ message: "Error sending message.", type: "error" });
-      });
+    emailjs
+      .sendForm("service_sy6vgnb", "template_kid4ojn", formRef.current, "mdnsCCcItbq9rRXzQ")
+      .then(
+        () => {
+          setLoading(false);
+          setFormState({ message: "Success! I'll get back to you soon.", type: "success" });
+          e.target.reset();
+        },
+        () => {
+          setLoading(false);
+          setFormState({ message: "Error sending message.", type: "error" });
+        }
+      );
   };
 
   return (
     <div className="pt-24 bg-dark text-white min-h-screen">
-      
       {/* Hero Section */}
-      <section id="home" className="flex flex-col items-center justify-center text-center py-32 px-6">
-        <div className="inline-block px-3 py-1 mb-4 text-sm font-medium text-accent bg-accent/10 rounded-full">
-          Open for Internships
-        </div>
-       <h1 className="text-5xl md:text-7xl font-extrabold mb-6 tracking-tight">
-  Hi, I'm <span className="text-accent">Aaditya Karki</span>
-</h1>
-<p className="text-xl text-gray-400 max-w-2xl mb-10 leading-relaxed">
-  Full-Stack Web Developer & Graduate of{" "}
-  <span className="text-white font-semibold">Kathmandu Model College</span>.
-  Passionate about building modern, scalable web applications with a focus on performance, user experience, and clean design.
-</p>
+      <section id="home" className="relative flex flex-col items-center justify-center text-center py-32 px-6 overflow-hidden">
+        <div className="absolute inset-0 -z-0 bg-[radial-gradient(circle_at_center,rgba(103,232,249,0.09),transparent_42%)]" />
+        <div className="relative z-10">
+        <p className="text-accent text-sm font-semibold uppercase tracking-[0.3em] mb-6">Full-Stack Developer · Kathmandu</p>
+        <h1 className="text-4xl sm:text-5xl lg:text-7xl font-extrabold mb-6 tracking-tight">
+          Hi, I'm <span className="gradient-text">Aaditya Karki</span>
+        </h1>
+        <p className="text-base sm:text-xl text-gray-400 max-w-2xl mb-10 leading-relaxed">
+          Full-Stack Web Developer and Computer Science student at{" "}
+          <span className="text-white font-semibold">IIMS College</span>.
+          Passionate about building modern, scalable web applications with a focus on performance, user experience, and clean design.
+        </p>
 
-        {/* NEW: Stats Row */}
         <div className="flex flex-wrap justify-center gap-10 mb-12 py-6 border-y border-white/5 w-full max-w-4xl">
           <div className="text-center">
             <h4 className="text-3xl font-bold text-white">25+</h4>
@@ -96,97 +127,185 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="flex gap-4">
-          <a href="#projects" className="bg-accent text-dark font-bold px-8 py-4 rounded-xl hover:scale-105 transition-transform">
+        <div className="flex w-full sm:w-auto flex-col sm:flex-row justify-center gap-3 sm:gap-4">
+          <a href="#projects" className="bg-accent text-dark font-bold px-8 py-4 rounded-lg hover:opacity-90 transition-opacity">
             View My Work
           </a>
-          <a href="#contact" className="border border-white/20 px-8 py-4 rounded-xl hover:bg-white/5 transition-colors">
+          <a href="#contact" className="border border-white/20 px-8 py-4 rounded-lg hover:border-white/40 transition-colors">
             Get in Touch
           </a>
+        </div>
         </div>
       </section>
 
       {/* About Section */}
-      <section id="about" className="max-w-4xl mx-auto py-24 px-6">
-        <div className="grid md:grid-cols-2 gap-12 items-center">
-          <div>
+      <section id="about" className="max-w-4xl mx-auto py-16 sm:py-24 px-4 sm:px-6">
+        <div className="grid lg:grid-cols-2 gap-12 items-center">
+          <div className="order-2 md:order-1">
             <h2 className="text-3xl font-bold mb-6 border-l-4 border-accent pl-4">About Me</h2>
             <p className="text-gray-400 leading-7">
-              I am a passionate developer currently honing my skills in modern web technologies. 
-              Beyond coding, I’m interested in how design impacts user behavior. My time at 
-              Kathmandu Model College has pushed me to solve complex problems and collaborate on technical projects.
+              I am a passionate developer currently honing my skills in modern web technologies and cybersecurity. 
+              Beyond coding, I care about how thoughtful design impacts user behavior and how secure, reliable systems are built.
             </p>
           </div>
-          <div className="relative group">
-            <div className="absolute -inset-1 bg-gradient-to-r from-accent to-blue-600 rounded-2xl blur opacity-25 group-hover:opacity-50 transition duration-1000"></div>
-            <div className="relative h-80 w-full overflow-hidden rounded-2xl border border-gray-700 bg-gray-800">
-              <Image src="/me.png" alt="Aaditya" fill className="object-cover transition-transform duration-500 group-hover:scale-110" priority />
+          <div className="relative group order-1 md:order-2 flex justify-center">
+            <div className="absolute -inset-0.5 bg-accent/30 rounded-full blur-md opacity-40 group-hover:opacity-60 transition-opacity duration-700"></div>
+            <div className="relative h-48 w-48 sm:h-56 sm:w-56 md:h-64 md:w-64 overflow-hidden rounded-full border-4 border-accent/30 bg-gray-800 shadow-2xl">
+              <Image 
+                src="/aaditya.jpg" 
+                alt="Aaditya Karki" 
+                fill 
+                className="object-cover transition-transform duration-500 group-hover:scale-110" 
+                priority 
+              />
             </div>
           </div>
         </div>
       </section>
 
-      {/* NEW: Experience Section (Fills the center empty space) */}
-      <section className="max-w-4xl mx-auto py-24 px-6">
+      {/* Education Section */}
+      <section id="education" className="max-w-4xl mx-auto py-16 sm:py-24 px-4 sm:px-6">
+        <div className="flex items-end justify-between gap-6 mb-10">
+          <div>
+            <p className="text-accent text-sm font-semibold uppercase tracking-widest mb-3">Academic foundation</p>
+            <h2 className="text-3xl font-bold">Education</h2>
+          </div>
+          <span className="hidden sm:block text-xs uppercase tracking-widest text-gray-500">02 / 02</span>
+        </div>
+        <div className="space-y-10">
+          {EDUCATION.map((education) => (
+            <div key={education.institution} className="relative pl-8 border-l border-accent/30">
+              <div className="absolute -left-[5px] top-1 w-[9px] h-[9px] rounded-full bg-accent shadow-[0_0_16px_rgba(103,232,249,0.8)]"></div>
+              <div className="flex flex-col lg:flex-row lg:justify-between lg:items-start gap-3 mb-3">
+                <div>
+                  <h3 className="text-xl md:text-2xl font-bold text-white">{education.degree}</h3>
+                  <p className="text-accent font-medium mt-2">{education.institution}</p>
+                </div>
+                <span className="text-gray-500 text-sm whitespace-nowrap">{education.duration}</span>
+              </div>
+              <p className="text-gray-400 leading-relaxed max-w-2xl">{education.description}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Experience Section */}
+      <section className="max-w-4xl mx-auto py-16 sm:py-24 px-4 sm:px-6">
         <h2 className="text-3xl font-bold mb-10">Professional Timeline</h2>
         <div className="space-y-8">
           {EXPERIENCE.map((exp, i) => (
-            <div key={i} className="relative pl-8 border-l border-white/10 group">
-              <div className="absolute left-[-5px] top-0 w-[10px] h-[10px] rounded-full bg-accent group-hover:scale-150 transition-transform"></div>
-              <div className="flex flex-col md:flex-row md:justify-between mb-2">
-                <h3 className="text-xl font-bold text-white">{exp.role}</h3>
-                <span className="text-accent text-sm font-mono">{exp.duration}</span>
+            <div key={i} className="relative pl-8 border-l border-white/10">
+              <div className="absolute left-[-5px] top-0 w-[10px] h-[10px] rounded-full bg-accent"></div>
+              <div className="flex flex-col lg:flex-row lg:justify-between mb-2">
+                <h3 className="text-lg font-bold text-white">{exp.role}</h3>
+                <span className="text-gray-500 text-sm">{exp.duration}</span>
               </div>
               <h4 className="text-gray-300 font-medium mb-2">{exp.company}</h4>
-              <p className="text-gray-500 text-sm leading-relaxed">{exp.desc}</p>
+              <p className="text-gray-400 text-sm leading-relaxed max-w-lg">{exp.desc}</p>
             </div>
           ))}
         </div>
       </section>
 
       {/* Skills Section */}
-      <section id="skills" className="max-w-6xl mx-auto py-24 px-6 bg-white/5 rounded-3xl">
-        <h2 className="text-3xl font-bold mb-12 text-center">My Stack</h2>
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
-          {SKILLS.map((skill) => <SkillCard key={skill} skill={skill} />)}
+      <section id="skills" className="max-w-4xl mx-auto py-16 sm:py-24 px-4 sm:px-6">
+        <h2 className="text-3xl font-bold mb-10">My Stack</h2>
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+          {SKILLS.map((skill) => (
+            <div key={skill.name} className="flex items-center gap-3 p-3 rounded-lg border border-white/10 hover:border-white/20 transition-colors">
+              <img src={skill.icon} alt={skill.name} className="w-6 h-6 object-contain" />
+              <span className="text-sm text-gray-300">{skill.name}</span>
+            </div>
+          ))}
         </div>
       </section>
 
       {/* Projects Section */}
-      <section id="projects" className="max-w-6xl mx-auto py-24 px-6">
-        <div className="flex justify-between items-end mb-12">
+      <section id="projects" className="max-w-6xl mx-auto py-16 sm:py-24 px-4 sm:px-6">
+        <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mb-12">
           <h2 className="text-3xl font-bold">Featured Projects</h2>
-          <a href="https://github.com/aadityakarki007" target="_blank" className="text-accent hover:underline">View GitHub &rarr;</a>
+          <a href="https://github.com/aadityakarki007" target="_blank" className="text-accent hover:underline text-sm">
+            View GitHub →
+          </a>
         </div>
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
-          {PROJECTS.map((project) => <ProjectCard key={project.title} {...project} />)}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          {PROJECTS.map((project) => (
+            <div key={project.title} className="rounded-lg border border-white/10 overflow-hidden hover:border-white/20 transition-colors">
+              <div className="relative w-full h-56 bg-gray-800">
+                <Image src={project.image} alt={project.title} fill className="object-cover" />
+              </div>
+              <div className="p-6">
+                <h3 className="text-xl font-bold text-white mb-2">{project.title}</h3>
+                <p className="text-gray-400 text-sm mb-4">{project.description}</p>
+                <div className="flex flex-wrap gap-2 mb-4">
+                  {project.tags.map((tag) => (
+                    <span key={tag} className="text-xs bg-white/5 border border-white/10 rounded px-2 py-1 text-gray-300">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+                <div className="flex gap-4">
+                  <a href={project.live} target="_blank" className="text-accent text-sm hover:underline">
+                    Live →
+                  </a>
+                  <a href={project.repo} target="_blank" className="text-gray-400 text-sm hover:text-gray-300">
+                    Source →
+                  </a>
+                </div>
+              </div>
+            </div>
+          ))}
         </div>
-        <div><br></br>
-          <h5 className="text-xl text-center font-bold">+ Many More</h5></div>
+        <div className="text-center mt-12">
+          <p className="text-gray-500">+ Many More Projects</p>
+        </div>
       </section>
 
       {/* Contact Section */}
-      <section id="contact" className="max-w-4xl mx-auto py-24 px-6">
-        <div className="bg-gray-900 border border-gray-800 p-8 md:p-12 rounded-3xl text-left">
+      <section id="contact" className="max-w-4xl mx-auto py-16 sm:py-24 px-4 sm:px-6">
+        <div className="border border-white/10 p-5 sm:p-8 md:p-12 rounded-lg">
           <h2 className="text-3xl font-bold mb-2">Let's Connect</h2>
           <p className="text-gray-400 mb-8">Currently looking for new opportunities. My inbox is always open!</p>
           <form ref={formRef} onSubmit={handleSendEmail} className="space-y-4">
-            <div className="grid md:grid-cols-2 gap-4">
-              <input name="user_name" required type="text" placeholder="Name" className="w-full p-4 rounded-xl bg-black border border-gray-700 focus:border-accent outline-none transition-colors"/>
-              <input name="user_email" required type="email" placeholder="Email" className="w-full p-4 rounded-xl bg-black border border-gray-700 focus:border-accent outline-none transition-colors"/>
+            <div className="grid sm:grid-cols-2 gap-4">
+              <input
+                name="user_name"
+                required
+                type="text"
+                placeholder="Name"
+                className="w-full p-3 rounded-lg bg-white/5 border border-white/10 focus:border-accent outline-none transition-colors text-white placeholder-gray-500"
+              />
+              <input
+                name="user_email"
+                required
+                type="email"
+                placeholder="Email"
+                className="w-full p-3 rounded-lg bg-white/5 border border-white/10 focus:border-accent outline-none transition-colors text-white placeholder-gray-500"
+              />
             </div>
-            <textarea name="message" required placeholder="How can I help you?" rows="5" className="w-full p-4 rounded-xl bg-black border border-gray-700 focus:border-accent outline-none transition-colors"></textarea>
-            <button disabled={loading} type="submit" className="w-full bg-accent text-dark font-bold px-6 py-4 rounded-xl hover:opacity-90 transition-opacity">
+            <textarea
+              name="message"
+              required
+              placeholder="Your message..."
+              rows="5"
+              className="w-full p-3 rounded-lg bg-white/5 border border-white/10 focus:border-accent outline-none transition-colors text-white placeholder-gray-500 resize-none"
+            ></textarea>
+            <button
+              disabled={loading}
+              type="submit"
+              className="w-full bg-accent text-dark font-bold px-6 py-3 rounded-lg hover:opacity-90 transition-opacity disabled:opacity-50"
+            >
               {loading ? "Sending..." : "Send Message"}
             </button>
-            {formState.message && <p className={`text-center font-medium mt-4 ${formState.type === "success" ? "text-accent" : "text-red-500"}`}>{formState.message}</p>}
+            {formState.message && (
+              <p className={`text-center text-sm font-medium ${formState.type === "success" ? "text-accent" : "text-red-500"}`}>
+                {formState.message}
+              </p>
+            )}
           </form>
         </div>
       </section>
-      
-      <footer className="py-8 text-center  text-gray-500 text-lg font-bold">
-        Hire Now!
-      </footer>
+
     </div>
   );
 }
