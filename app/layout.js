@@ -9,6 +9,12 @@ export const metadata = {
   title: 'Aaditya Karki | Web Developer',
   description: 'Professional web developer portfolio of Aaditya Karki',
 
+  icons: {
+    icon: '/favicon.ico',
+    shortcut: '/favicon.ico',
+    apple: '/favicon.ico',
+  },
+
   openGraph: {
     title: 'Aaditya Karki | Web Developer',
     description: 'Professional web developer portfolio of Aaditya Karki',
