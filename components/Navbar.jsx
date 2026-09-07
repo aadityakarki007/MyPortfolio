@@ -14,7 +14,7 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const navLinks = ["Home", "About", "Education", "Skills", "Projects", "Contact"];
+  const navLinks = ["Home", "About", "Education", "Skills", "Projects", "Blogs", "Contact"];
 
   const navBg = scrolled ? "bg-dark/80 backdrop-blur-md py-3 shadow-lg" : "bg-transparent py-5";
 
@@ -31,7 +31,7 @@ export default function Navbar() {
           {navLinks.map((link) => (
             <Link
               key={link}
-              href={`#${link.toLowerCase()}`}
+              href={link === "Blogs" ? "/blogs" : `/#${link.toLowerCase()}`}
               className="text-sm font-medium text-gray-300 hover:text-accent transition-colors relative group"
             >
               {link}
@@ -64,7 +64,7 @@ export default function Navbar() {
           {navLinks.map((link) => (
             <Link
               key={link}
-              href={`#${link.toLowerCase()}`}
+              href={link === "Blogs" ? "/blogs" : `/#${link.toLowerCase()}`}
               className="text-lg font-medium text-gray-300 hover:text-accent transition-colors"
               onClick={() => setOpen(false)}
             >

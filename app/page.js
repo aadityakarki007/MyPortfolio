@@ -3,6 +3,7 @@
 import { useState, useRef } from "react";
 import emailjs from "@emailjs/browser";
 import Image from "next/image";
+import BlogsSection from "../components/BlogsSection";
 
 const SKILLS = [
   { name: "HTML", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" },
@@ -260,6 +261,9 @@ export default function Home() {
           <p className="text-gray-500">+ Many More Projects</p>
         </div>
       </section>
+
+      {/* Blogs Section */}
+      <BlogsSection />
 
       {/* Contact Section */}
       <section id="contact" className="max-w-4xl mx-auto py-16 sm:py-24 px-4 sm:px-6">

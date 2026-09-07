@@ -1,3 +1,16 @@
+export const metadata = {
+  title: 'Contact',
+  description:
+    'Get in touch with Aaditya Karki — Full-Stack Web Developer based in Kathmandu, Nepal. Available for freelance projects, collaborations, and new opportunities.',
+  alternates: { canonical: 'https://aadityakarki.com.np/contact' },
+  openGraph: {
+    title: 'Contact Aaditya Karki | Freelance Web Developer Nepal',
+    description:
+      'Reach out to Aaditya Karki for web development projects, freelance work, or collaborations. Based in Kathmandu, Nepal.',
+    url: 'https://aadityakarki.com.np/contact',
+  },
+};
+
 export default function Contact() {
   const contactMethods = [
     {
@@ -12,15 +25,15 @@ export default function Contact() {
       title: "LinkedIn",
       value: "linkedin.com/in/aadityakarki",
       description: "Connect with me professionally",
-      href: "https://linkedin.com/in/yourprofile",
+      href: "https://www.linkedin.com/in/aadityakarki/",
       icon: "💼",
       color: "from-indigo-500 to-indigo-600"
     },
     {
       title: "GitHub",
-      value: "github.com/aadityakarki",
+      value: "github.com/aadityakarki007",
       description: "Check out my code and projects",
-      href: "https://github.com/yourusername",
+      href: "https://github.com/aadityakarki007/",
       icon: "👨‍💻",
       color: "from-gray-700 to-gray-800"
     }

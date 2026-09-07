@@ -1,3 +1,16 @@
+export const metadata = {
+  title: 'Projects',
+  description:
+    'Browse web development projects by Aaditya Karki — including full-stack MERN apps, e-commerce platforms, and interactive frontend projects built with Next.js, React, and Tailwind CSS.',
+  alternates: { canonical: 'https://aadityakarki.com.np/projects' },
+  openGraph: {
+    title: 'Projects by Aaditya Karki | Full-Stack Developer Nepal',
+    description:
+      'Explore web projects built by Aaditya Karki: e-commerce apps, portfolio sites, and more using React, Next.js, MongoDB, and Cloudinary.',
+    url: 'https://aadityakarki.com.np/projects',
+  },
+};
+
 export default function Projects() {
   const projects = [
     {

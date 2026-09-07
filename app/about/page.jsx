@@ -1,4 +1,18 @@
+export const metadata = {
+  title: 'About',
+  description:
+    'Learn about Aaditya Karki — a Full-Stack Web Developer and Computer Science student at IIMS College, Kathmandu, Nepal. Passionate about React, Next.js, MongoDB, and cybersecurity.',
+  alternates: { canonical: 'https://aadityakarki.com.np/about' },
+  openGraph: {
+    title: 'About Aaditya Karki | Full-Stack Web Developer',
+    description:
+      'Aaditya Karki is a Full-Stack Web Developer from Kathmandu, Nepal studying at IIMS College. Passionate about the MERN stack, Next.js, and cybersecurity.',
+    url: 'https://aadityakarki.com.np/about',
+  },
+};
+
 export default function About() {
+
   return (
     <main className="min-h-screen px-6 py-16 md:px-12 lg:px-24 max-w-3xl mx-auto">
       <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-16 tracking-tight">
@@ -13,17 +27,17 @@ export default function About() {
           </h2>
           <div className="space-y-5 text-gray-600 leading-relaxed text-lg">
             <p>
-              I'm a web developer based in Kathmandu, currently studying at 
-              Kathmandu Model College. I got into web development around two 
+              I'm a web developer based in Kathmandu, currently studying at
+              Kathmandu Model College. I got into web development around two
               years ago after building my first website with HTML and CSS.
             </p>
             <p>
-              Since then, I've learned JavaScript, React, and Next.js through 
-              online courses and building projects. Most of what I know comes 
+              Since then, I've learned JavaScript, React, and Next.js through
+              online courses and building projects. Most of what I know comes
               from experimenting and solving problems as they come up.
             </p>
             <p>
-              I like turning ideas into actual working websites. There's always 
+              I like turning ideas into actual working websites. There's always
               something new to figure out, which keeps it interesting.
             </p>
           </div>
@@ -42,7 +56,7 @@ export default function About() {
               Currently enrolled
             </p>
             <p className="text-gray-600 leading-relaxed">
-              Balancing coursework with learning web development through 
+              Balancing coursework with learning web development through
               online resources and personal projects.
             </p>
           </div>
@@ -95,8 +109,8 @@ export default function About() {
             Currently Learning
           </h2>
           <p className="text-gray-600 leading-relaxed text-lg">
-            Right now I'm focusing on getting better at React and Next.js, 
-            and starting to learn backend development with MongoDB. Also 
+            Right now I'm focusing on getting better at React and Next.js,
+            and starting to learn backend development with MongoDB. Also
             working on writing cleaner, more maintainable code.
           </p>
         </section>
@@ -107,8 +121,8 @@ export default function About() {
             When I'm Not Coding
           </h2>
           <p className="text-gray-600 leading-relaxed text-lg">
-            I spend time with friends, keep up with tech news, and play 
-            video games. Also enjoy exploring different parts of Kathmandu 
+            I spend time with friends, keep up with tech news, and play
+            video games. Also enjoy exploring different parts of Kathmandu
             when I get the chance.
           </p>
         </section>
