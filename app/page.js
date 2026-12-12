@@ -78,6 +78,7 @@ export default function Home() {
   const formRef = useRef();
   const [loading, setLoading] = useState(false);
   const [formState, setFormState] = useState({ message: "", type: "" });
+  const [selectedCertificate, setSelectedCertificate] = useState(null);
 
   const handleSendEmail = (e) => {
     e.preventDefault();
@@ -209,69 +210,196 @@ export default function Home() {
       </section>
 
 
+      
       {/* Certificates Section */}
-      <section id="certificates" className="max-w-4xl mx-auto py-16 sm:py-24 px-4 sm:px-6">
+      <section
+        id="certificates"
+        className="max-w-5xl mx-auto py-16 sm:py-24 px-4 sm:px-6"
+      >
+        {/* Section Heading */}
         <div className="mb-10">
           <p className="text-accent text-sm font-semibold uppercase tracking-widest mb-3">
             Recognition & Achievements
           </p>
           <h2 className="text-3xl font-bold">Certificates</h2>
+          <p className="text-gray-400 text-sm mt-3">
+            Certifications, achievements, and recognition along my journey.
+          </p>
         </div>
 
+        {/* Certificate Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
 
-          {/* KMC Letter of Appreciation */}
-          <div className="rounded-lg border border-white/10 overflow-hidden hover:border-accent/40 transition-colors group">
-            <div className="relative h-64 bg-white/5 p-3">
+          {/* KMC Certificate */}
+          <div className="rounded-xl border border-white/10 overflow-hidden bg-white/[0.02] hover:border-accent/40 transition-all duration-300 group">
+
+            <button
+              type="button"
+              onClick={() => setSelectedCertificate({
+                image: "/kmc.jpg",
+                title: "Letter of Appreciation"
+              })}
+              className="relative block w-full h-64 bg-white/5 cursor-zoom-in"
+              aria-label="Preview KMC Letter of Appreciation"
+            >
               <Image
                 src="/kmc.jpg"
-                alt="Letter of Appreciation from Kathmandu Model College"
+                alt="Letter of Appreciation from Kathmandu Model Secondary School"
                 fill
                 className="object-contain p-3 transition-transform duration-500 group-hover:scale-105"
               />
-            </div>
+
+              <span className="absolute bottom-3 right-3 bg-black/70 text-white text-xs px-3 py-2 rounded-md opacity-0 group-hover:opacity-100 transition-opacity">
+                View Certificate ↗
+              </span>
+            </button>
+
             <div className="p-5">
               <h3 className="text-lg font-bold text-white mb-2">
                 Letter of Appreciation
               </h3>
+
               <p className="text-sm text-gray-400 leading-relaxed">
-                Recognized by Kathmandu Model Secondary School for responsibly
-                reporting a security vulnerability to help protect institutional
-                and student data.
+                Recognized for responsibly reporting a security vulnerability
+                that could have exposed institutional and student personal data.
               </p>
-              <p className="text-xs text-accent mt-3 font-medium">
+
+              <p className="text-xs text-accent mt-4 font-semibold">
                 Kathmandu Model Secondary School
               </p>
             </div>
           </div>
 
-          {/* GSS Tech Fest */}
-          <div className="rounded-lg border border-white/10 overflow-hidden hover:border-accent/40 transition-colors group">
-            <div className="relative h-64 bg-white/5 p-3">
+
+          {/* GSS Tech Fest Certificate */}
+          <div className="rounded-xl border border-white/10 overflow-hidden bg-white/[0.02] hover:border-accent/40 transition-all duration-300 group">
+
+            <button
+              type="button"
+              onClick={() => setSelectedCertificate({
+                image: "/gss.jpg",
+                title: "GSS Tech Fest 2026"
+              })}
+              className="relative block w-full h-64 bg-white/5 cursor-zoom-in"
+              aria-label="Preview GSS Tech Fest certificate"
+            >
               <Image
                 src="/gss.jpg"
-                alt="GSS Tech Fest 2026 Second Runner-up recognition"
+                alt="GSS Tech Fest 2026 Second Runner-up"
                 fill
                 className="object-contain p-3 transition-transform duration-500 group-hover:scale-105"
               />
-            </div>
+
+              <span className="absolute bottom-3 right-3 bg-black/70 text-white text-xs px-3 py-2 rounded-md opacity-0 group-hover:opacity-100 transition-opacity">
+                View Certificate ↗
+              </span>
+            </button>
+
             <div className="p-5">
               <h3 className="text-lg font-bold text-white mb-2">
                 Second Runner-up – GSS Tech Fest 2026
               </h3>
+
               <p className="text-sm text-gray-400 leading-relaxed">
                 Secured Second Runner-up with Team The Anon for developing
                 Mero Lawyer, a legal-tech platform featuring AI-powered
-                assistance and OCR-based document extraction.
+                assistance and OCR-based legal document extraction.
               </p>
-              <p className="text-xs text-accent mt-3 font-medium">
+
+              <p className="text-xs text-accent mt-4 font-semibold">
                 Global School of Science · NPR 10,000 Prize
+              </p>
+            </div>
+          </div>
+
+
+          {/* MERN Stack Certificate */}
+          <div className="rounded-xl border border-white/10 overflow-hidden bg-white/[0.02] hover:border-accent/40 transition-all duration-300 group">
+
+            <button
+              type="button"
+              onClick={() => setSelectedCertificate({
+                image: "/mern.jpg",
+                title: "MERN Stack Development"
+              })}
+              className="relative block w-full h-64 bg-white/5 cursor-zoom-in"
+              aria-label="Preview MERN Stack certificate"
+            >
+              <Image
+                src="/mern.jpg"
+                alt="MERN Stack Course Completion Certificate from Code IT"
+                fill
+                className="object-contain p-3 transition-transform duration-500 group-hover:scale-105"
+              />
+
+              <span className="absolute bottom-3 right-3 bg-black/70 text-white text-xs px-3 py-2 rounded-md opacity-0 group-hover:opacity-100 transition-opacity">
+                View Certificate ↗
+              </span>
+            </button>
+
+            <div className="p-5">
+              <h3 className="text-lg font-bold text-white mb-2">
+                MERN Stack Development
+              </h3>
+
+              <p className="text-sm text-gray-400 leading-relaxed">
+                Successfully completed the MERN Stack Course covering
+                MongoDB, Express.js, React, Next.js, Node.js, REST APIs,
+                CRUD operations, and real-world project development.
+              </p>
+
+              <p className="text-xs text-accent mt-4 font-semibold">
+                Code IT · October 2026
               </p>
             </div>
           </div>
 
         </div>
       </section>
+
+
+      {/* Certificate Image Preview Modal */}
+      {selectedCertificate && (
+        <div
+          className="fixed inset-0 z-[100] bg-black/90 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8"
+          onClick={() => setSelectedCertificate(null)}
+        >
+          <div
+            className="relative w-full max-w-5xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Close Button */}
+            <button
+              type="button"
+              onClick={() => setSelectedCertificate(null)}
+              className="absolute -top-12 right-0 text-white text-3xl hover:text-accent transition-colors"
+              aria-label="Close preview"
+            >
+              &times;
+            </button>
+
+            {/* Certificate Title */}
+            <h3 className="text-white text-center font-semibold mb-4">
+              {selectedCertificate.title}
+            </h3>
+
+            {/* Full Image */}
+            <div className="relative w-full h-[65vh] sm:h-[80vh]">
+              <Image
+                src={selectedCertificate.image}
+                alt={selectedCertificate.title}
+                fill
+                sizes="(max-width: 768px) 100vw, 90vw"
+                className="object-contain"
+              />
+            </div>
+
+            <p className="text-center text-gray-400 text-xs mt-4">
+              Click outside the certificate or × to close
+            </p>
+          </div>
+        </div>
+      )}
 
 
       {/* Skills Section */}
