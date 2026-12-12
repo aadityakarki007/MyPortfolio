@@ -208,6 +208,72 @@ export default function Home() {
         </div>
       </section>
 
+
+      {/* Certificates Section */}
+      <section id="certificates" className="max-w-4xl mx-auto py-16 sm:py-24 px-4 sm:px-6">
+        <div className="mb-10">
+          <p className="text-accent text-sm font-semibold uppercase tracking-widest mb-3">
+            Recognition & Achievements
+          </p>
+          <h2 className="text-3xl font-bold">Certificates</h2>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
+
+          {/* KMC Letter of Appreciation */}
+          <div className="rounded-lg border border-white/10 overflow-hidden hover:border-accent/40 transition-colors group">
+            <div className="relative h-64 bg-white/5 p-3">
+              <Image
+                src="/kmc.jpg"
+                alt="Letter of Appreciation from Kathmandu Model College"
+                fill
+                className="object-contain p-3 transition-transform duration-500 group-hover:scale-105"
+              />
+            </div>
+            <div className="p-5">
+              <h3 className="text-lg font-bold text-white mb-2">
+                Letter of Appreciation
+              </h3>
+              <p className="text-sm text-gray-400 leading-relaxed">
+                Recognized by Kathmandu Model Secondary School for responsibly
+                reporting a security vulnerability to help protect institutional
+                and student data.
+              </p>
+              <p className="text-xs text-accent mt-3 font-medium">
+                Kathmandu Model Secondary School
+              </p>
+            </div>
+          </div>
+
+          {/* GSS Tech Fest */}
+          <div className="rounded-lg border border-white/10 overflow-hidden hover:border-accent/40 transition-colors group">
+            <div className="relative h-64 bg-white/5 p-3">
+              <Image
+                src="/gss.jpg"
+                alt="GSS Tech Fest 2026 Second Runner-up recognition"
+                fill
+                className="object-contain p-3 transition-transform duration-500 group-hover:scale-105"
+              />
+            </div>
+            <div className="p-5">
+              <h3 className="text-lg font-bold text-white mb-2">
+                Second Runner-up – GSS Tech Fest 2026
+              </h3>
+              <p className="text-sm text-gray-400 leading-relaxed">
+                Secured Second Runner-up with Team The Anon for developing
+                Mero Lawyer, a legal-tech platform featuring AI-powered
+                assistance and OCR-based document extraction.
+              </p>
+              <p className="text-xs text-accent mt-3 font-medium">
+                Global School of Science · NPR 10,000 Prize
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+
       {/* Skills Section */}
       <section id="skills" className="max-w-4xl mx-auto py-16 sm:py-24 px-4 sm:px-6">
         <h2 className="text-3xl font-bold mb-10">My Stack</h2>
