@@ -214,7 +214,7 @@ export default function Home() {
       {/* Certificates Section */}
       <section
         id="certificates"
-        className="max-w-5xl mx-auto py-16 sm:py-24 px-4 sm:px-6"
+       className="max-w-6xl mx-auto py-16 sm:py-24 px-4 sm:px-6"
       >
         {/* Section Heading */}
         <div className="mb-10">
@@ -228,7 +228,8 @@ export default function Home() {
         </div>
 
         {/* Certificate Cards */}
-       className="max-w-6xl mx-auto py-16 sm:py-24 px-4 sm:px-6"
+      {/* Certificate Cards */}
+<div className="grid grid-cols-1 md:grid-cols-3 gap-6">
 
           {/* KMC Certificate */}
           <div className="rounded-xl border border-white/10 overflow-hidden bg-white/[0.02] hover:border-accent/40 transition-all duration-300 group">
