@@ -228,7 +228,7 @@ export default function Home() {
         </div>
 
         {/* Certificate Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
+       className="max-w-6xl mx-auto py-16 sm:py-24 px-4 sm:px-6"
 
           {/* KMC Certificate */}
           <div className="rounded-xl border border-white/10 overflow-hidden bg-white/[0.02] hover:border-accent/40 transition-all duration-300 group">
@@ -259,10 +259,13 @@ export default function Home() {
                 Letter of Appreciation
               </h3>
 
-              <p className="text-sm text-gray-400 leading-relaxed">
-                Recognized for responsibly reporting a security vulnerability
-                that could have exposed institutional and student personal data.
-              </p>
+             <p className="text-sm text-gray-400 leading-relaxed">
+  Received a Letter of Appreciation from Kathmandu Model College for
+  responsibly identifying and reporting a security vulnerability that
+  could have compromised the personal data of the institution and its
+  students. Grateful for the recognition and the opportunity to contribute
+  to a safer digital environment.
+</p>
 
               <p className="text-xs text-accent mt-4 font-semibold">
                 Kathmandu Model College, KMC +2
