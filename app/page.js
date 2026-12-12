@@ -232,7 +232,7 @@ export default function Home() {
 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
 
           {/* KMC Certificate */}
-          <div className="rounded-xl border border-white/10 overflow-hidden bg-white/[0.02] hover:border-accent/40 transition-all duration-300 group">
+          <div className="rounded-xl border border-white/10 overflow-hidden bg-white/[0.02] hover:border-accent/40 transition-all duration-300 group flex flex-col">
 
             <button
               type="button"
@@ -268,7 +268,7 @@ export default function Home() {
   to a safer digital environment.
 </p>
 
-              <p className="text-xs text-accent mt-4 font-semibold">
+              <p className="text-xs text-accent mt-auto pt-4 font-semibold">
                 Kathmandu Model College, KMC +2
               </p>
             </div>
@@ -299,7 +299,7 @@ export default function Home() {
               </span>
             </button>
 
-            <div className="p-5">
+           <div className="p-5 flex flex-col flex-1">
               <h3 className="text-lg font-bold text-white mb-2">
                 Second Runner-up – GSS Tech Fest 2026
               </h3>
@@ -310,7 +310,7 @@ export default function Home() {
                 assistance and OCR-based legal document extraction.
               </p>
 
-              <p className="text-xs text-accent mt-4 font-semibold">
+             <p className="text-xs text-accent mt-auto pt-4 font-semibold">
                 Global School of Science · NPR 10,000 Prize
               </p>
             </div>
@@ -352,7 +352,7 @@ export default function Home() {
                 CRUD operations, and real-world project development.
               </p>
 
-              <p className="text-xs text-accent mt-4 font-semibold">
+              <p className="text-xs text-accent mt-auto pt-4 font-semibold">
                 Code IT · October 2026
               </p>
             </div>
