@@ -265,7 +265,7 @@ export default function Home() {
               </p>
 
               <p className="text-xs text-accent mt-4 font-semibold">
-                Kathmandu Model Secondary School
+                Kathmandu Model College, KMC +2
               </p>
             </div>
           </div>
